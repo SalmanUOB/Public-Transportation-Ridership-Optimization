@@ -707,11 +707,10 @@ class _SignUpWidgetState extends State<SignUpWidget>
 
                         await UsersRecord.collection
                             .doc(user.uid)
-                            .update(createUsersRecordData(
+                            .set(createUsersRecordData(
                               email: _model.emailAddressTextController.text,
                               displayName: _model.fullNameTextController.text,
                               role: 'Student',
-                              pass: _model.hashPassword,
                               createdTime: getCurrentTimestamp,
                               phoneNumber:
                                   _model.phoneNumberTextController.text,
